@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest Loft Olănești — cabane cu jacuzzi la marginea pădurii</title>
+<meta name="description" content="Două cabane din lemn în Băile Olănești, cu terase proprii, jacuzzi și vedere spre munți. Rezervări pe WhatsApp la 0749 999 149.">
+<meta name="theme-color" content="#14100C">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forest Loft Olănești">
+<meta property="og:description" content="Cabane din lemn cu terase proprii și jacuzzi, la marginea pădurii din Băile Olănești.">
+<meta property="og:image" content="img/apus-jacuzzi.jpg">
+
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------------------------------------------------------------
+   Forest Loft Olănești
+   Paleta e luată din pozele de seară: lemn de cedru sub becuri,
+   felinare, banda LED de sub treptele jacuzzi-ului, valea în ceață.
+   Elementul-semnătură: banda de lumină din marginea paginii, cu
+   noduri care se aprind pe măsură ce cobori — ca LED-urile de sub
+   balustrade.
+   --------------------------------------------------------------- */
+
+:root{
+  --night:    #14100C;
+  --bark:     #1E1811;
+  --bark-2:   #292118;
+  --cedar:    #8A5A2E;
+  --lantern:  #E9A64C;
+  --glow:     #FFD9A0;
+  --haze:     #EFE6D9;
+  --sage:     #A8B49C;
+  --muted:    #9A8E7E;
+  --cream:    #F3EDE2;
+
+  --display: "Fraunces", Georgia, serif;
+  --body: "Karla", "Segoe UI", system-ui, sans-serif;
+
+  --rail: 88px;              /* latimea coloanei benzii de lumina */
+  --pad: clamp(20px, 5vw, 72px);
+  --measure: 62ch;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--night);
+  color: var(--haze);
+  font-family: var(--body);
+  font-size: clamp(16px, 0.55vw + 14px, 18px);
+  line-height: 1.65;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img{ display:block; max-width:100%; }
+a{ color: inherit; }
+
+::selection{ background: var(--lantern); color: var(--night); }
+
+:focus-visible{
+  outline: 2px solid var(--lantern);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- tipografie ------------------------------------------------ */
+
+h1,h2,h3{
+  font-family: var(--display);
+  font-weight: 300;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2{ font-size: clamp(2rem, 5.2vw, 3.6rem); }
+h3{ font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing:-0.01em; line-height:1.15; }
+
+p{ margin: 0 0 1.1em; max-width: var(--measure); }
+p:last-child{ margin-bottom: 0; }
+
+.eyebrow{
+  font-family: var(--body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lantern);
+  margin: 0 0 1.4rem;
+}
+
+.lede{
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  color: #DCD2C4;
+  line-height: 1.6;
+}
+
+/* --- banda de lumina (semnatura) -------------------------------- */
+
+.rail{
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--rail);
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+  display: none;
+  /* pe benzile deschise la culoare banda dispare singura */
+  mix-blend-mode: screen;
+}
+
+.rail__line{
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(233,166,76,.10) 8%,
+    rgba(233,166,76,.28) 50%,
+    rgba(233,166,76,.10) 92%,
+    transparent 100%);
+}
+
+/* pata de lumina care urmareste scroll-ul */
+.rail__flare{
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  height: 26vh;
+  transform: translate(-50%, -50%);
+  top: 0;
+  background: linear-gradient(to bottom, transparent, var(--lantern), transparent);
+  filter: blur(3px);
+  opacity: .55;
+  will-change: top;
+}
+
+.rail__nodes{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.rail__node{
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  cursor: pointer;
+  display: block;
+  line-height: 0;
+}
+
+.rail__dot{
+  display:block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(239,230,217,.22);
+  transition: background .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+
+.rail__node:hover .rail__dot{ background: var(--glow); }
+
+.rail__node.is-on .rail__dot{
+  background: var(--glow);
+  box-shadow: 0 0 10px 2px rgba(233,166,76,.55);
+  transform: scale(1.5);
+}
+
+.rail__label{
+  position: absolute;
+  left: calc(50% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity .25s ease;
+  line-height: 1;
+}
+
+.rail__node{ position: relative; }
+.rail__node:hover .rail__label,
+.rail__node:focus-visible .rail__label{ opacity: 1; }
+
+@media (min-width: 1180px){
+  .rail{ display:block; }
+}
+
+/* --- bara de sus ------------------------------------------------ */
+
+.topbar{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--pad);
+  background: linear-gradient(to bottom, rgba(20,16,12,.82), rgba(20,16,12,0));
+  transition: background .4s ease, backdrop-filter .4s ease, border-color .4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.topbar.is-stuck{
+  background: rgba(20,16,12,.92);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom-color: rgba(233,166,76,.16);
+}
+
+@media (min-width: 1180px){
+  .topbar{ padding-left: calc(var(--rail) + 8px); }
+}
+
+.wordmark{
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1;
+}
+
+.wordmark__name{
+  font-family: var(--display);
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.wordmark__place{
+  font-size: .58rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--lantern);
+}
+
+.topbar__actions{
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 26px);
+}
+
+.topbar__tel{
+  font-size: .84rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  color: var(--haze);
+  border-bottom: 1px solid rgba(239,230,217,.25);
+  padding-bottom: 2px;
+  transition: border-color .25s ease, color .25s ease;
+}
+.topbar__tel:hover{ color: var(--glow); border-bottom-color: var(--lantern); }
+
+@media (max-width: 560px){
+  .topbar__tel{ display: none; }
+}
+
+/* --- butoane ---------------------------------------------------- */
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: .86rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .3s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.btn svg{ width: 17px; height: 17px; flex: none; }
+
+.btn--wa{
+  background: var(--lantern);
+  color: #22160A;
+  box-shadow: 0 0 0 0 rgba(233,166,76,.45);
+}
+.btn--wa:hover{
+  background: var(--glow);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -8px rgba(233,166,76,.55);
+}
+
+.btn--ghost{
+  border-color: rgba(239,230,217,.3);
+  color: var(--haze);
+  background: transparent;
+}
+.btn--ghost:hover{
+  border-color: var(--lantern);
+  color: var(--glow);
+  transform: translateY(-2px);
+}
+
+.btn--sm{ padding: 10px 17px; font-size: .74rem; }
+
+/* --- hero -------------------------------------------------------- */
+
+.hero{
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__media{
+  position: absolute;
+  inset: -2%;
+  z-index: -2;
+}
+
+.hero__media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 38%;
+  animation: drift 34s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+  from{ transform: scale(1.04) translate3d(0,0,0); }
+  to  { transform: scale(1.11) translate3d(-1.6%, -1.2%, 0); }
+}
+
+.hero__scrim{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(20,16,12,.94) 4%, rgba(20,16,12,.62) 34%, rgba(20,16,12,.12) 66%, rgba(20,16,12,.5) 100%),
+    radial-gradient(120% 80% at 78% 30%, rgba(233,166,76,.16), transparent 62%);
+}
+
+.hero__inner{
+  width: 100%;
+  padding: 0 var(--pad) clamp(48px, 9vh, 96px);
+}
+
+@media (min-width: 1180px){
+  .hero__inner{ padding-left: calc(var(--rail) + 8px); }
+}
+
+.hero h1{
+  font-size: clamp(2.6rem, 8.2vw, 6.6rem);
+  font-weight: 300;
+  max-width: 15ch;
+  margin-bottom: .5em;
+}
+
+.hero h1 em{
+  font-style: italic;
+  font-weight: 400;
+  color: var(--glow);
+}
+
+.hero__sub{
+  font-size: clamp(1rem, 1.5vw, 1.28rem);
+  color: #E3DACD;
+  max-width: 44ch;
+  margin-bottom: 2.2rem;
+}
+
+.hero__cta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero__scroll{
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(48px, 9vh, 96px);
+  font-size: .62rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+  display: none;
+}
+
+@media (min-width: 900px){ .hero__scroll{ display:block; } }
+
+/* --- structura sectiunilor -------------------------------------- */
+
+.band{
+  padding: clamp(72px, 12vh, 148px) var(--pad);
+  position: relative;
+}
+
+@media (min-width: 1180px){
+  .band{ padding-left: calc(var(--rail) + 8px); }
+}
+
+.band--bark{ background: var(--bark); }
+.band--night{ background: var(--night); }
+
+.band__head{
+  max-width: 760px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* --- placa de brand (banda crem cu logo-ul) ---------------------- */
+
+.brandplate{
+  background: var(--cream);
+  color: #241A10;
+  text-align: center;
+  padding: clamp(40px, 7vw, 76px) var(--pad);
+}
+
+.brandplate img{
+  width: min(420px, 82vw);
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.brandplate__note{
+  font-size: .74rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #7A6A55;
+  margin: 6px auto 0;
+  max-width: none;
+}
+
+/* --- intro + cifre ----------------------------------------------- */
+
+.intro{
+  display: grid;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+@media (min-width: 900px){
+  .intro{ grid-template-columns: 1.15fr .85fr; }
+}
+
+.facts{
+  border-top: 1px solid rgba(233,166,76,.22);
+}
+
+.fact{
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(239,230,217,.1);
+}
+
+.fact__k{
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 300;
+  color: var(--lantern);
+  min-width: 2.6ch;
+  line-height: 1;
+}
+
+.fact__v{
+  font-size: .95rem;
+  color: #D3C9BB;
+  line-height: 1.45;
+}
+
+.fact__v small{
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* --- lista de facilitati ----------------------------------------- */
+
+.amenities{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0 clamp(24px, 4vw, 56px);
+  grid-template-columns: 1fr;
+  border-top: 1px solid rgba(239,230,217,.14);
+}
+
+@media (min-width: 700px){ .amenities{ grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px){ .amenities{ grid-template-columns: repeat(3, 1fr); } }
+
+.amenity{
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(239,230,217,.1);
+}
+
+.amenity__mark{
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--lantern);
+  margin-top: .6em;
+  flex: none;
+  box-shadow: 0 0 8px rgba(233,166,76,.6);
+}
+
+.amenity__t{
+  font-weight: 500;
+  font-size: .98rem;
+  color: var(--haze);
+  display: block;
+}
+
+.amenity__d{
+  font-size: .86rem;
+  color: var(--muted);
+  display: block;
+}
+
+/* --- galerie ------------------------------------------------------ */
+
+/* O singura coloana pe telefon; pe ecran mare, 3 coloane cu o placa
+   mare de 2x2 care umple grila fara goluri. */
+.grid{
+  display: grid;
+  gap: clamp(10px, 1.4vw, 18px);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px){
+  .grid{ grid-template-columns: repeat(3, 1fr); }
+}
+
+.shot{
+  position: relative;
+  overflow: hidden;
+  background: var(--bark-2);
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+}
+
+.shot img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+  filter: saturate(.96) brightness(.94);
+}
+
+.shot:hover img{
+  transform: scale(1.05);
+  filter: saturate(1.05) brightness(1.02);
+}
+
+.shot__cap{
+  position: absolute;
+  left: 12px; bottom: 10px;
+  font-size: .66rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--haze);
+  text-shadow: 0 1px 12px rgba(0,0,0,.9);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.shot:hover .shot__cap,
+.shot:focus-visible .shot__cap{ opacity: 1; transform: none; }
+
+.shot{ aspect-ratio: 4/3; }
+.shot--port{ aspect-ratio: 3/4; }
+
+/* poza de noapte are mult cer negru sus — o coborâm în cadru */
+.shot--low img{ object-position: 50% 78%; }
+
+@media (min-width: 760px){
+  .shot,
+  .shot--port{ aspect-ratio: 1; }
+  .shot--feature{
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+}
+
+/* --- doua coloane imagine + text ---------------------------------- */
+
+.split{
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+@media (min-width: 900px){
+  .split{ grid-template-columns: 1.05fr .95fr; }
+  .split--flip .split__media{ order: 2; }
+}
+
+.split__media{
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.split__media img{
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+@media (min-width: 900px){
+  .split__media img{ aspect-ratio: 4/3.4; }
+}
+
+.split__media::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(20,16,12,.55);
+  pointer-events: none;
+}
+
+/* --- locatie ------------------------------------------------------ */
+
+.route{
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  max-width: 460px;
+}
+
+.route li{
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(239,230,217,.1);
+  font-size: .94rem;
+}
+
+.route span{ color: var(--muted); }
+.route b{ font-weight: 500; color: var(--haze); }
+
+/* --- CTA final ----------------------------------------------------- */
+
+.finale{
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(80px, 14vh, 170px) var(--pad);
+  isolation: isolate;
+}
+
+.finale__media{ position:absolute; inset:0; z-index:-2; }
+.finale__media img{ width:100%; height:100%; object-fit: cover; object-position: 50% 60%; }
+
+.finale::before{
+  content:"";
+  position: absolute; inset: 0; z-index:-1;
+  background:
+    radial-gradient(150% 100% at 50% 58%, rgba(20,16,12,.55), rgba(20,16,12,.92)),
+    linear-gradient(to bottom, rgba(20,16,12,.82), rgba(20,16,12,.45));
+}
+
+.finale h2{
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
+  max-width: 18ch;
+  margin: 0 auto .6em;
+}
+
+.finale p{ margin-left:auto; margin-right:auto; }
+
+.finale__cta{
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2.2rem;
+}
+
+.finale__num{
+  display: block;
+  margin-top: 1.8rem;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+  letter-spacing: .02em;
+  color: var(--glow);
+  text-decoration: none;
+}
+.finale__num:hover{ text-decoration: underline; text-underline-offset: 6px; }
+
+/* --- footer --------------------------------------------------------- */
+
+.footer{
+  background: var(--night);
+  border-top: 1px solid rgba(239,230,217,.1);
+  padding: clamp(40px, 6vw, 64px) var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .84rem;
+  color: var(--muted);
+}
+
+@media (min-width: 1180px){
+  .footer{ padding-left: calc(var(--rail) + 8px); }
+}
+
+.footer a{ color: var(--haze); text-decoration: none; }
+.footer a:hover{ color: var(--glow); }
+
+.footer__logo{
+  width: 168px;
+  background: var(--cream);
+  padding: 8px 12px;
+  border-radius: 2px;
+}
+.footer__logo img{ mix-blend-mode: multiply; }
+
+/* --- buton WhatsApp flotant ------------------------------------------ */
+
+.wafloat{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: #1F9E52;
+  color: #fff;
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: 0 14px 34px -10px rgba(0,0,0,.7);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s ease, background .25s ease;
+}
+
+.wafloat.is-in{ transform: none; opacity: 1; }
+.wafloat:hover{ background: #25BE63; }
+.wafloat svg{ width: 20px; height: 20px; flex:none; }
+
+@media (max-width: 560px){
+  .wafloat__txt{ display: none; }
+  .wafloat{ padding: 15px; }
+}
+
+/* --- lightbox --------------------------------------------------------- */
+
+.lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(12,9,6,.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 56px);
+}
+
+.lightbox.is-open{ display: flex; }
+
+.lightbox img{
+  max-width: 100%;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.lightbox__cap{
+  position: absolute;
+  bottom: 22px;
+  left: 0; right: 0;
+  max-width: none;      /* altfel prinde max-width-ul global de la p */
+  margin: 0;
+  padding: 0 24px;
+  text-align: center;
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lightbox__x{
+  position: absolute;
+  top: 16px; right: 18px;
+  background: transparent;
+  border: 1px solid rgba(239,230,217,.3);
+  color: var(--haze);
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.lightbox__x:hover{ border-color: var(--lantern); color: var(--glow); }
+
+/* --- aparitie la scroll ------------------------------------------------ */
+
+.reveal{
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-in{ opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .reveal{ opacity: 1; transform: none; }
+  .wafloat{ transform: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- banda de lumina: noduri care se aprind pe masura ce cobori -->
+<nav class="rail" aria-label="Secțiuni">
+  <div class="rail__line"></div>
+  <div class="rail__flare" id="flare"></div>
+  <div class="rail__nodes" id="nodes">
+    <button class="rail__node" data-to="cabane" type="button"><span class="rail__dot"></span><span class="rail__label">Cabanele</span></button>
+    <button class="rail__node" data-to="jacuzzi" type="button"><span class="rail__dot"></span><span class="rail__label">Terasa</span></button>
+    <button class="rail__node" data-to="interior" type="button"><span class="rail__dot"></span><span class="rail__label">Interior</span></button>
+    <button class="rail__node" data-to="galerie" type="button"><span class="rail__dot"></span><span class="rail__label">Galerie</span></button>
+    <button class="rail__node" data-to="locatie" type="button"><span class="rail__dot"></span><span class="rail__label">Locație</span></button>
+    <button class="rail__node" data-to="rezerva" type="button"><span class="rail__dot"></span><span class="rail__label">Rezervă</span></button>
+  </div>
+</nav>
+
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="#top">
+    <span class="wordmark__name">Forest Loft</span>
+    <span class="wordmark__place">Olănești</span>
+  </a>
+  <div class="topbar__actions">
+    <a class="topbar__tel" href="tel:+40749999149">0749 999 149</a>
+    <a class="btn btn--wa btn--sm" href="https://wa.me/40749999149?text=Bun%C4%83%20ziua!%20A%C8%99%20vrea%20s%C4%83%20rezerv%20la%20Forest%20Loft%20Ol%C4%83ne%C8%99ti." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.21.89 2.39 1.01 2.55.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO ------------------------------------------------------------ -->
+  <section class="hero">
+    <div class="hero__media">
+      <img src="img/apus-jacuzzi.jpg" alt="Jacuzzi pe terasa din lemn, cu vedere spre munți la apus">
+    </div>
+    <div class="hero__scrim"></div>
+    <div class="hero__inner">
+      <p class="eyebrow">Băile Olănești &nbsp;·&nbsp; Vâlcea</p>
+      <h1>Seara începe <em>în jacuzzi</em>, deasupra văii.</h1>
+      <p class="hero__sub">Două cabane din lemn la marginea pădurii, fiecare cu terasa ei și cu munții în față. Fără vecini de perete, fără trafic — doar lumina de sub balustradă și liniștea de la Olănești.</p>
+      <div class="hero__cta">
+        <a class="btn btn--wa" href="https://wa.me/40749999149?text=Bun%C4%83%20ziua!%20A%C8%99%20vrea%20s%C4%83%20verific%20disponibilitatea%20la%20Forest%20Loft%20Ol%C4%83ne%C8%99ti." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.21.89 2.39 1.01 2.55.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          Verifică disponibilitatea
+        </a>
+        <a class="btn btn--ghost" href="#cabane">Vezi cabanele</a>
+      </div>
+    </div>
+    <span class="hero__scroll">Derulează</span>
+  </section>
+
+  <!-- PLACA DE BRAND --------------------------------------------------- -->
+  <section class="brandplate">
+    <img src="img/logo.jpg" alt="Forest Loft Olănești">
+    <p class="brandplate__note">Cazare în cabane · Băile Olănești, județul Vâlcea</p>
+  </section>
+
+  <!-- CABANELE --------------------------------------------------------- -->
+  <section class="band band--bark" id="cabane">
+    <div class="intro reveal">
+      <div>
+        <p class="eyebrow">Cabanele</p>
+        <h2>Lemn cald, geamuri mari și pădurea până în balustradă.</h2>
+        <p class="lede" style="margin-top:1.4rem">Construite pe două niveluri de teren, cabanele stau una lângă alta, dar fiecare are intrarea și terasa ei. Fațada e placată cu lamele de lemn tratat, iluminate de jos în sus — seara, toată fațada se aprinde odată cu felinarele de pe alee.</p>
+        <p>Poți închiria o singură cabană, pentru un cuplu, sau pe amândouă, dacă veniți cu prietenii sau cu familia. Curtea, terasa mare pavată și zona cu mese rămân comune.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="fact__k">2</span><span class="fact__v">cabane independente<small>închiriezi una sau pe amândouă</small></span></div>
+        <div class="fact"><span class="fact__k">1</span><span class="fact__v">jacuzzi pe terasă<small>cu vedere spre vale</small></span></div>
+        <div class="fact"><span class="fact__k">∞</span><span class="fact__v">pădure în jur<small>fără vecini apropiați</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERASA & JACUZZI -------------------------------------------------- -->
+  <section class="band band--night" id="jacuzzi">
+    <div class="split reveal">
+      <div class="split__media">
+        <img src="img/jacuzzi-seara.jpg" alt="Jacuzzi cu apă albastră, lângă ușa glisantă a cabanei, luminat cu felinare la ora albastră" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">Terasa</p>
+        <h2>Apă caldă la 20 de pași de pat.</h2>
+        <p class="lede" style="margin-top:1.4rem">Jacuzzi-ul stă chiar în fața ușii glisante, pe un podium din lemn cu bandă LED sub trepte. Intri direct din living, cu prosopul pe umăr, și rămâi acolo până se sting culorile peste dealuri.</p>
+        <p>În jur, ghivece, felinare și balustrada joasă care lasă priveliștea liberă. Dimineața, aceeași terasă e locul unde bei cafeaua cu pădurea în față.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--bark">
+    <div class="split split--flip reveal">
+      <div class="split__media">
+        <img src="img/pergola-seara.jpg" alt="Pergolă din lemn cu mese, ghirlande de becuri, felinare și flori, seara" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">Zona de mese</p>
+        <h2>Cina se ia sub pergolă.</h2>
+        <p class="lede" style="margin-top:1.4rem">Aleea acoperită de lângă cabane are mese, scaune de răchită și ghirlande de becuri prinse între grinzi. E adăpostită de vânt și de ploaie, așa că merge folosită și când vremea se strică.</p>
+        <p>Terasa mare, pavată cu piatră amprentată, rămâne liberă pentru grătar, șezlonguri sau joaca celor mici.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERIOR ----------------------------------------------------------- -->
+  <section class="band band--night" id="interior">
+    <div class="band__head reveal">
+      <p class="eyebrow">Interior</p>
+      <h2>Un pat mare, lumină caldă și nimic în plus.</h2>
+      <p class="lede" style="margin-top:1.4rem">Camerele sunt noi, finisate în lemn deschis și tonuri de nisip. Tăblia capitonată are bandă LED în spate, cu lumină reglabilă — de la citit până la aproape stins.</p>
+    </div>
+
+    <div class="grid reveal">
+      <button class="shot shot--feature" data-full="img/dormitor-led.jpg" data-cap="Dormitor — tăblie capitonată cu lumină indirectă">
+        <img src="img/dormitor-led.jpg" alt="Pat matrimonial mare cu tăblie capitonată și bandă LED caldă în spate" loading="lazy">
+        <span class="shot__cap">Dormitor · lumină indirectă</span>
+      </button>
+      <button class="shot" data-full="img/dormitor-zi.jpg" data-cap="Dormitor — noptiere pe ambele părți, priză și întrerupător la îndemână">
+        <img src="img/dormitor-zi.jpg" alt="Pat matrimonial cu pilotă bej, noptiere din lemn și ferestre pe ambele laturi" loading="lazy">
+        <span class="shot__cap">Noptiere &amp; prize</span>
+      </button>
+      <button class="shot shot--port" data-full="img/living-tv.jpg" data-cap="Living — Smart TV, dulap și cuier la intrare, grinzi aparente">
+        <img src="img/living-tv.jpg" alt="Zonă de zi cu televizor, comodă albă, dulap și cuier din lemn, cu grinzi aparente pe tavan" loading="lazy">
+        <span class="shot__cap">Smart TV &amp; dulap</span>
+      </button>
+    </div>
+
+    <ul class="amenities reveal" style="margin-top:clamp(40px,6vw,72px)">
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Jacuzzi pe terasă</span><span class="amenity__d">cu iluminat și vedere spre vale</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Pat matrimonial king</span><span class="amenity__d">lenjerie și prosoape incluse</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Smart TV</span><span class="amenity__d">în fiecare cabană</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Terasă privată</span><span class="amenity__d">mobilată, cu balustradă din lemn</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Pergolă cu mese</span><span class="amenity__d">acoperită, pentru cină afară</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Parcare în curte</span><span class="amenity__d">lângă cabane</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Încălzire</span><span class="amenity__d">funcțional și iarna</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Curte amenajată</span><span class="amenity__d">gazon, flori și iluminat pe alei</span></span></li>
+      <li class="amenity"><span class="amenity__mark"></span><span><span class="amenity__t">Loc de grătar</span><span class="amenity__d">pe terasa pavată</span></span></li>
+    </ul>
+  </section>
+
+  <!-- GALERIE ------------------------------------------------------------- -->
+  <section class="band band--bark" id="galerie">
+    <div class="band__head reveal">
+      <p class="eyebrow">Galerie</p>
+      <h2>Ziua, valea. Noaptea, lumina de sub lamele.</h2>
+    </div>
+
+    <div class="grid reveal">
+      <button class="shot shot--feature shot--low" data-full="img/exterior-noapte.jpg" data-cap="Fațada cu lamele din lemn, iluminată noaptea">
+        <img src="img/exterior-noapte.jpg" alt="Cabana din lemn noaptea, cu lamele verticale și aplice care aruncă lumină pe fațadă" loading="lazy">
+        <span class="shot__cap">Fațada, noaptea</span>
+      </button>
+      <button class="shot shot--port" data-full="img/terasa-vedere.jpg" data-cap="Priveliștea de pe terasă, spre dealurile împădurite">
+        <img src="img/terasa-vedere.jpg" alt="Terasă din lemn cu vedere spre dealuri împădurite și cer cu nori" loading="lazy">
+        <span class="shot__cap">Priveliștea de pe terasă</span>
+      </button>
+      <button class="shot shot--port" data-full="img/terasa-mare.jpg" data-cap="Terasa mare, pavată cu piatră amprentată">
+        <img src="img/terasa-mare.jpg" alt="Terasă mare pavată cu piatră amprentată, cu balustradă din lemn și cabana în fundal" loading="lazy">
+        <span class="shot__cap">Terasa mare</span>
+      </button>
+      <button class="shot" data-full="img/apus-jacuzzi.jpg" data-cap="Apusul de pe terasa cu jacuzzi">
+        <img src="img/apus-jacuzzi.jpg" alt="Terasa cu jacuzzi la apus, cu felinare aprinse și munții în fundal" loading="lazy">
+        <span class="shot__cap">Apus peste vale</span>
+      </button>
+      <button class="shot shot--port" data-full="img/pergola-seara.jpg" data-cap="Pergola cu mese, seara">
+        <img src="img/pergola-seara.jpg" alt="Pergolă cu mese și ghirlande de becuri, seara" loading="lazy">
+        <span class="shot__cap">Pergola</span>
+      </button>
+      <button class="shot" data-full="img/proiect-piscina.jpg" data-cap="Proiect — extinderea cu piscină și nivelul de jos (nu este încă executată)">
+        <img src="img/proiect-piscina.jpg" alt="Randare a ansamblului: două cabane pe terase, cu piscină și nivel inferior vitrat" loading="lazy">
+        <span class="shot__cap">Proiect · etapa următoare</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- LOCATIE ---------------------------------------------------------------- -->
+  <section class="band band--night" id="locatie">
+    <div class="split reveal">
+      <div class="split__media">
+        <img src="img/terasa-vedere.jpg" alt="Dealurile împădurite văzute de pe terasa cabanei" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">Locație</p>
+        <h2>Băile Olănești, la capătul unui drum liniștit.</h2>
+        <p class="lede" style="margin-top:1.4rem">Stațiune de munte în județul Vâlcea, cunoscută pentru izvoarele minerale. Cabanele sunt la marginea localității, cu pădurea imediat în spate — ajungi cu mașina până în curte.</p>
+        <ul class="route">
+          <li><span>Râmnicu Vâlcea</span><b>≈ 25 km</b></li>
+          <li><span>Mănăstirea Horezu</span><b>≈ 45 km</b></li>
+          <li><span>Transalpina (Novaci)</span><b>≈ 100 km</b></li>
+          <li><span>București</span><b>≈ 200 km</b></li>
+        </ul>
+        <p style="margin-top:1.6rem; font-size:.86rem; color:var(--muted)">Îți trimitem pe WhatsApp localizarea exactă și indicațiile de acces după rezervare.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL --------------------------------------------------------------- -->
+  <section class="finale" id="rezerva">
+    <div class="finale__media">
+      <img src="img/apus-jacuzzi.jpg" alt="" aria-hidden="true" loading="lazy">
+    </div>
+    <p class="eyebrow">Rezervări</p>
+    <h2>Spune-ne când vrei să vii.</h2>
+    <p class="lede">Scrie-ne pe WhatsApp cu datele și numărul de persoane. Îți răspundem cu disponibilitatea și prețul pentru perioada aleasă.</p>
+    <div class="finale__cta">
+      <a class="btn btn--wa" href="https://wa.me/40749999149?text=Bun%C4%83%20ziua!%20A%C8%99%20vrea%20s%C4%83%20rezerv%20la%20Forest%20Loft%20Ol%C4%83ne%C8%99ti.%20Perioada%3A%20...%20Num%C4%83r%20persoane%3A%20..." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.21.89 2.39 1.01 2.55.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        Scrie-ne pe WhatsApp
+      </a>
+      <a class="btn btn--ghost" href="tel:+40749999149">Sună acum</a>
+    </div>
+    <a class="finale__num" href="tel:+40749999149">0749 999 149</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__logo"><img src="img/logo.jpg" alt="Forest Loft Olănești"></div>
+  <div>
+    <a href="https://wa.me/40749999149" target="_blank" rel="noopener">WhatsApp</a> &nbsp;·&nbsp;
+    <a href="tel:+40749999149">0749 999 149</a><br>
+    Băile Olănești, județul Vâlcea
+  </div>
+  <div>© <span id="year">2026</span> Forest Loft Olănești</div>
+</footer>
+
+<a class="wafloat" id="wafloat" href="https://wa.me/40749999149?text=Bun%C4%83%20ziua!%20A%C8%99%20vrea%20s%C4%83%20rezerv%20la%20Forest%20Loft%20Ol%C4%83ne%C8%99ti." target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp la 0749 999 149">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.21.89 2.39 1.01 2.55.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+  <span class="wafloat__txt">Scrie-ne pe WhatsApp</span>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografie mărită">
+  <button class="lightbox__x" id="lbClose" type="button" aria-label="Închide">✕</button>
+  <img id="lbImg" src="" alt="">
+  <p class="lightbox__cap" id="lbCap"></p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* --- bara de sus + butonul flotant apar dupa hero --- */
+  var topbar = document.getElementById("topbar");
+  var wafloat = document.getElementById("wafloat");
+
+  function onScroll(){
+    var y = window.scrollY;
+    topbar.classList.toggle("is-stuck", y > 40);
+    wafloat.classList.toggle("is-in", y > window.innerHeight * 0.6);
+    moveFlare();
+  }
+
+  /* --- banda de lumina: pata urmareste progresul paginii --- */
+  var flare = document.getElementById("flare");
+  function moveFlare(){
+    if(!flare) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    flare.style.top = (p * 100) + "vh";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", moveFlare);
+  onScroll();
+
+  /* --- nodurile benzii: navigare + starea activa --- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".rail__node"));
+  var sections = nodes.map(function(n){ return document.getElementById(n.dataset.to); });
+
+  nodes.forEach(function(node){
+    node.addEventListener("click", function(){
+      var t = document.getElementById(node.dataset.to);
+      if(t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  if("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var i = sections.indexOf(e.target);
+        if(i > -1 && nodes[i]) nodes[i].classList.toggle("is-on", e.isIntersecting);
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    sections.forEach(function(s){ if(s) spy.observe(s); });
+
+    /* --- aparitie la scroll --- */
+    var rev = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("is-in"); rev.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(function(el){ rev.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* --- lightbox --- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbClose = document.getElementById("lbClose");
+  var lastFocus = null;
+
+  function openLb(src, cap, alt){
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || cap || "";
+    lbCap.textContent = cap || "";
+    lb.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+
+  function closeLb(){
+    lb.classList.remove("is-open");
+    lbImg.src = "";
+    document.body.style.overflow = "";
+    if(lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll(".shot").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var img = btn.querySelector("img");
+      openLb(btn.dataset.full, btn.dataset.cap, img ? img.alt : "");
+    });
+  });
+
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && lb.classList.contains("is-open")) closeLb();
+  });
+})();
+</script>
+</body>
+</html>
